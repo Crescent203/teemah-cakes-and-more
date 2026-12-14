@@ -1,0 +1,13 @@
+{
+  // One Cloudflare Worker: serves the website (public/) AND the backend (src/) AND talks to the D1 database.
+  "name": "teemah-cakes",
+  "main": "src/index.js",
+  "compatibility_date": "2025-03-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "teemah-db", "database_id": "PASTE-YOUR-DATABASE-ID-HERE", "migrations_dir": "migrations" }
+  ],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  // Non-secret settings (safe to keep here). Secrets go in the Cloudflare dashboard, never in this file.
+  "vars": { "OWNER_EMAIL": "", "MAIL_FROM": "", "OWNER_WHATSAPP": "", "WHATSAPP_PHONE_ID": "", "WA_TEMPLATE": "", "WA_LANG": "en" }
+}
